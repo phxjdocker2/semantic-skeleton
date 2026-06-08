@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Semantic Skeleton Schema",
+  "description": "Strong validation schema for L1 semantic skeleton files. Downstream parsers use this to validate skeleton structure before graph construction.",
+  "type": "object",
+  "properties": {
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^\\[\\[.+\\]\\]$",
+            "description": "Entity identifier wrapped in double square brackets, e.g. [[EntityName]] or [[NS:EntityName]]"
+          },
+          "label": {
+            "type": "string",
+            "description": "Human-readable label for the entity"
+          },
+          "entity_type": {
+            "type": "string",
+            "description": "Type of entity: NodeType, ArchLayer, Interface, DesignPrinciple, Pipeline, SummaryNode, or domain-specific types"
+          },
+          "namespace": {
+            "type": "string",
+            "description": "Optional namespace prefix for entity disambiguation"
+          },
+          "source_file": {
+            "type": "string",
+            "description": "Original document filename this entity is defined in"
+          },
+          "source_section": {
+            "type": "string",
+            "description": "Section reference in the original document, e.g. §2.1.1"
+          },
+          "bridge_hash": {
+            "type": "string",
+            "description": "Paragraph-level hash fingerprint for staleness detection"
+          }
+        },
+        "required": ["id", "label", "entity_type", "source_file", "source_section"]
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "description": "Source entity name (without [[]] wrappers)"
+          },
+          "relation": {
+            "type": "string",
+            "description": "Relation type in UPPER_SNAKE_CASE, must be registered in vocabulary.md"
+          },
+          "target": {
+            "type": "string",
+            "description": "Target entity name (without [[]] wrappers)"
+          },
+          "confidence": {
+            "enum": ["EXTRACTED", "INFERRED", "AMBIGUOUS"],
+            "description": "EXTRACTED: explicit in original; INFERRED: derived; AMBIGUOUS: unresolvable"
+          },
+          "rationale": {
+            "type": "string",
+            "description": "One sentence explaining why this edge exists"
+          },
+          "edge_tag": {
+            "type": "string",
+            "description": "Optional tag for edge categorization (e.g. exclusion, driver, narrative)"
+          }
+        },
+        "required": ["source", "relation", "target", "confidence"]
+      }
+    }
+  },
+  "required": ["nodes", "edges"]
+}

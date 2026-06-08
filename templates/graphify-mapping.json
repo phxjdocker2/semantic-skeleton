@@ -1,0 +1,56 @@
+{
+  "$comment": "Semantic Skeleton verb → graph database edge type mapping. Consumed by graphify --skeleton to skip LLM extraction and convert directly.",
+  "vocabulary_version": "v1.0",
+  "relation_mappings": {
+    "BELONGS_TO":         { "edge_type": "BELONGS_TO",        "confidence": "EXTRACTED" },
+    "HAS_PART":           { "edge_type": "CONTAINS",          "confidence": "EXTRACTED" },
+    "IS_A":               { "edge_type": "IS_A",              "confidence": "EXTRACTED" },
+    "NEXT_STEP":          { "edge_type": "NEXT_STEP",         "confidence": "EXTRACTED" },
+    "PRECEDES":           { "edge_type": "PRECEDES",          "confidence": "EXTRACTED" },
+    "DEPENDS_ON":         { "edge_type": "DEPENDS_ON",        "confidence": "EXTRACTED" },
+    "TRIGGERS":           { "edge_type": "TRIGGERS",          "confidence": "EXTRACTED" },
+    "DERIVED_FROM":       { "edge_type": "DERIVED_FROM",      "confidence": "EXTRACTED" },
+    "MAPS_TO":            { "edge_type": "MAPS_TO",           "confidence": "EXTRACTED" },
+    "REFERENCES":         { "edge_type": "REFERENCES",        "confidence": "EXTRACTED" },
+    "SUMMARIZES":         { "edge_type": "SUMMARIZES",        "confidence": "EXTRACTED" },
+    "SAME_AS":            { "edge_type": "SAME_AS",           "confidence": "EXTRACTED" },
+    "SUPERSEDES":         { "edge_type": "SUPERSEDES",        "confidence": "EXTRACTED" },
+
+    "EXCLUDES":           { "edge_type": "EXCLUDES",          "confidence": "EXTRACTED", "tag": "exclusion" },
+    "RESTRICTS":          { "edge_type": "RESTRICTS",         "confidence": "EXTRACTED", "tag": "exclusion" },
+    "MUST_SATISFY":       { "edge_type": "MUST_SATISFY",      "confidence": "EXTRACTED" },
+    "OVERRIDES":          { "edge_type": "OVERRIDES",         "confidence": "EXTRACTED" },
+
+    "CONTRIBUTES_TO":     { "edge_type": "CONTRIBUTES_TO",    "confidence": "EXTRACTED" },
+    "PROTECTS_AGAINST":   { "edge_type": "PROTECTS_AGAINST",  "confidence": "EXTRACTED" },
+    "REFINES_DIAGNOSIS":  { "edge_type": "REFINES_DIAGNOSIS", "confidence": "EXTRACTED" },
+    "CONTRAINDICATED":    { "edge_type": "CONTRAINDICATED",   "confidence": "EXTRACTED", "tag": "exclusion" },
+    "INSTANCE_OF":        { "edge_type": "INSTANCE_OF",       "confidence": "EXTRACTED" },
+
+    "CORRESPONDS_TO":     { "edge_type": "CORRESPONDS_TO",    "confidence": "EXTRACTED" },
+    "CITES":              { "edge_type": "CITES",             "confidence": "EXTRACTED" },
+    "DEFINED_BY":         { "edge_type": "DEFINED_BY",        "confidence": "EXTRACTED" },
+    "COMPOSED_OF":        { "edge_type": "COMPOSED_OF",       "confidence": "EXTRACTED" },
+    "SUB_CLASS_OF":       { "edge_type": "SUB_CLASS_OF",      "confidence": "EXTRACTED" },
+    "PARALLEL":           { "edge_type": "PARALLEL",          "confidence": "EXTRACTED" },
+    "CONDITIONAL_BRANCH": { "edge_type": "CONDITIONAL_BRANCH","confidence": "EXTRACTED" },
+    "ENTRY_POINT":        { "edge_type": "ENTRY_POINT",       "confidence": "EXTRACTED" },
+    "EXIT_POINT":         { "edge_type": "EXIT_POINT",        "confidence": "EXTRACTED" },
+    "CAUSES":             { "edge_type": "CAUSES",            "confidence": "EXTRACTED" },
+    "PREVENTS":           { "edge_type": "PREVENTS",          "confidence": "EXTRACTED" },
+    "BLOCKS":             { "edge_type": "BLOCKS",            "confidence": "EXTRACTED" }
+  },
+  "node_type_mappings": {
+    "NodeType":        "SchemaNode",
+    "ArchLayer":       "ArchitectureLayer",
+    "Interface":       "InterfaceContract",
+    "DesignPrinciple": "Rule",
+    "Pipeline":        "Process",
+    "SummaryNode":     "NarrativeSummary"
+  },
+  "narrative_handling": {
+    "node_type": "SummaryNode",
+    "policy": "Do not extract line-level relationships; on query hit, jump directly to L2 original text. Only SUMMARIZES jump edges are retained."
+  },
+  "fallback": { "edge_type": "RELATED_TO", "confidence": "INFERRED" }
+}
